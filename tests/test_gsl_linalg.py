@@ -111,11 +111,10 @@ class GslLinalgTests(unittest.TestCase):
                 if name == "solve":
                     a = np.asarray(case["args"]["a"], dtype=float)
                     if np.linalg.cond(a) > 1e8:
-                        # The saved 8x8 Hilbert matrix amplifies binary64 LU
-                        # rounding by ~1e10. Against exact input floats, GSL
-                        # is more accurate than SciPy here: compare against an
-                        # independent 110-decimal-digit LU solution instead
-                        # of forcing agreement with SciPy's less accurate LU.
+                        # This saved 8x8 Hilbert matrix has condition number
+                        # ~1.5e10. Across platforms GSL's binary64 solution
+                        # differs from the high-precision result by ~1e-7
+                        # relative even with a ~1e-17 backward residual.
                         illconditioned += 1
                         with mp.workdps(110):
                             high_a = mp.matrix([[mp.mpf(float(v)) for v in row]
@@ -125,7 +124,7 @@ class GslLinalgTests(unittest.TestCase):
                             reference = np.array([float(v) for v in
                                                   mp.lu_solve(high_a, high_b)])
                         if actual.shape != reference.shape or not np.allclose(
-                                actual, reference, atol=2e-11, rtol=3e-8):
+                                actual, reference, atol=2e-11, rtol=2e-7):
                             failures.append((identifier, actual.tolist(),
                                              reference.tolist(), "high-precision LU"))
                         continue
