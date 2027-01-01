@@ -144,7 +144,7 @@ All reports and data belong to this repository; Sci links to them externally.
 ## Snapshot
 
 - Sci commit: `c781e8259b175ebeb3c7d27a522ef3f3a7e24998`.
-- Harness source SHA-256: `8535dbaf007a8453ffc8e197c52f45adecd563696e721601d6f14e729057ab8c`.
+- Harness source SHA-256: `45712f9083ba509041f378183feca7aa213cb332558dbeb986b5db93501baa15`.
 - Input SHA-256: `f85348e5bcc668c154cd406478d139513eb93340546e43deef2386fe52da7854`.
 - 2349606 saved cases covering 1181 recipe API names; 1142 mapped canonical public functions in the inventory.
 - Native versions: {'Boost.Math': '1_92', 'Boost.Multiprecision': '1_92', 'Boost.Numeric.uBLAS': '1_92', 'Boost.Graph': '1_92', 'Boost.Units': '1_92', 'GSL': '2.8'}.
